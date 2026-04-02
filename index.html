@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Trip 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f0eb;
+    color: #2c2c2c;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-size: 2.4em;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: -0.5px;
+  }
+  header p {
+    font-size: 1.1em;
+    color: #666;
+    margin-top: 6px;
+  }
+  .region-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #999;
+    margin: 30px 0 12px;
+    padding-left: 4px;
+  }
+  .day-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-left: 5px solid #c4a882;
+    transition: box-shadow 0.2s;
+  }
+  .day-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .day-card.tokyo { border-left-color: #d4686a; }
+  .day-card.kyoto { border-left-color: #6a9f7d; }
+  .day-card.nara { border-left-color: #c4a24e; }
+  .day-card.hakone { border-left-color: #5b8abf; }
+
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .day-header .day-title {
+    font-size: 1.35em;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+  .day-header .day-date {
+    font-size: 0.85em;
+    color: #888;
+    font-weight: 500;
+  }
+  .location-badge {
+    display: inline-block;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .location-badge.tokyo { background: #d4686a; }
+  .location-badge.kyoto { background: #6a9f7d; }
+  .location-badge.nara { background: #c4a24e; }
+  .location-badge.hakone { background: #5b8abf; }
+
+  .activities {
+    list-style: none;
+    margin-bottom: 16px;
+  }
+  .activities li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0ece7;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95em;
+    line-height: 1.5;
+  }
+  .activities li:last-child { border-bottom: none; }
+  .time-badge {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #888;
+    min-width: 55px;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .activity-text { flex: 1; }
+  .note {
+    font-size: 0.82em;
+    color: #888;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .reservation-box {
+    background: #fdf6ee;
+    border: 1px solid #e8d9c4;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 4px;
+    margin-bottom: 8px;
+  }
+  .reservation-box .res-label {
+    font-size: 0.7em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #b8956a;
+    margin-bottom: 4px;
+  }
+  .reservation-box .res-name {
+    font-weight: 700;
+    font-size: 0.95em;
+    color: #1a1a2e;
+  }
+  .reservation-box .res-address {
+    font-size: 0.82em;
+    color: #777;
+    margin-top: 2px;
+  }
+
+  .lodging-box {
+    background: #f0f4f1;
+    border: 1px solid #d4ddd6;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 4px;
+  }
+  .lodging-box.tokyo-lodge { background: #fdf0f0; border-color: #e8d0d0; }
+  .lodging-box.kyoto-lodge { background: #f0f4f1; border-color: #d4ddd6; }
+  .lodging-box.hakone-lodge { background: #eef3f8; border-color: #cdd8e4; }
+  .lodging-box .lodge-label {
+    font-size: 0.7em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .lodging-box .lodge-name {
+    font-weight: 700;
+    font-size: 0.95em;
+    color: #1a1a2e;
+  }
+  .lodging-box .lodge-address {
+    font-size: 0.82em;
+    color: #777;
+    margin-top: 2px;
+  }
+
+  .divider {
+    height: 1px;
+    background: #e0dbd5;
+    margin: 36px 0;
+  }
+
+  .emoji { margin-right: 2px; }
+
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .day-card { padding: 18px 20px; }
+    header h1 { font-size: 1.8em; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇯🇵 Japan 2026</h1>
+  <p>April 21 – May 2 &nbsp;·&nbsp; Tokyo → Kyoto → Nara → Hakone → Tokyo</p>
+</header>
+
+<!-- ==================== TOKYO PART 1 ==================== -->
+<div class="region-label">Tokyo — Arrival</div>
+
+<!-- Day 1 -->
+<div class="day-card tokyo">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 1 — Tuesday, April 21</div>
+      <div class="day-date">Arrival Day</div>
+    </div>
+    <span class="location-badge tokyo">Tokyo</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge">13:55</span>
+      <div class="activity-text">Kasey arrives in HND <span class="note">Flying into Haneda</span></div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Mom arrives in HND <span class="note">Flying into Haneda</span></div>
+    </li>
+    <li>
+      <span class="time-badge">15:00</span>
+      <div class="activity-text">Check into Mitsui Garden Hotel</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Shopping around Ginza</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Dinner in Ginza</div>
+    </li>
+  </ul>
+  <div class="lodging-box tokyo-lodge">
+    <div class="lodge-label">🏨 Night Lodging</div>
+    <div class="lodge-name">Mitsui Garden Hotel Ginza Premiere</div>
+    <div class="lodge-address">8-13-1 Ginza, Chuo-ku, Tokyo, Japan, 104-0061</div>
+  </div>
+</div>
+
+<!-- Day 2 -->
+<div class="day-card tokyo">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 2 — Wednesday, April 22</div>
+      <div class="day-date">Shinjuku & Shibuya</div>
+    </div>
+    <span class="location-badge tokyo">Tokyo</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge">Morning</span>
+      <div class="activity-text">Tsukiji Fish Market <span class="note">Opens around 5:30am</span></div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Harajuku Shopping</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Meiji Jingu</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Shibuya if time and energy</div>
+    </li>
+  </ul>
+  <div class="lodging-box tokyo-lodge">
+    <div class="lodge-label">🏨 Night Lodging</div>
+    <div class="lodge-name">Mitsui Garden Hotel Ginza Premiere</div>
+    <div class="lodge-address">8-13-1 Ginza, Chuo-ku, Tokyo, Japan, 104-0061</div>
+  </div>
+</div>
+
+<!-- Day 3 -->
+<div class="day-card tokyo">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 3 — Thursday, April 23</div>
+      <div class="day-date">Ueno Park & Asakusa</div>
+    </div>
+    <span class="location-badge tokyo">Tokyo</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Imperial Palace</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Ueno Park</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Tokyo National Museum</div>
+    </li>
+  </ul>
+  <div class="lodging-box tokyo-lodge">
+    <div class="lodge-label">🏨 Night Lodging</div>
+    <div class="lodge-name">Mitsui Garden Hotel Ginza Premiere</div>
+    <div class="lodge-address">8-13-1 Ginza, Chuo-ku, Tokyo, Japan, 104-0061</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== KYOTO ==================== -->
+<div class="region-label">Kyoto</div>
+
+<!-- Day 4 -->
+<div class="day-card kyoto">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 4 — Friday, April 24</div>
+      <div class="day-date">Travel to Kyoto</div>
+    </div>
+    <span class="location-badge kyoto">Kyoto</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge">12:00</span>
+      <div class="activity-text">Check out of Mitsui Garden Hotel</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Lunch in Tokyo</div>
+    </li>
+    <li>
+      <span class="time-badge">12:33</span>
+      <div class="activity-text">🚅 Take Shinkansen to Kyoto <span class="note">Depart from Tokyo Station</span></div>
+    </li>
+    <li>
+      <span class="time-badge">14:57</span>
+      <div class="activity-text">🚅 Arrive in Kyoto</div>
+    </li>
+    <li>
+      <span class="time-badge">15:00</span>
+      <div class="activity-text">Check into Airbnb</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Dinner in Kyoto</div>
+    </li>
+  </ul>
+  <div class="reservation-box">
+    <div class="res-label">🎫 Reservation</div>
+    <div class="res-name">Shinkansen — 12:33 departure from Tokyo Station</div>
+    <div class="res-address">Arrives Kyoto at 14:57</div>
+  </div>
+  <div class="lodging-box kyoto-lodge" style="margin-top: 10px;">
+    <div class="lodge-label">🏠 Night Lodging</div>
+    <div class="lodge-name">Airbnb</div>
+    <div class="lodge-address">588-3 Tatsumichō, Higashiyama Ward, Kyoto, Kyoto 605-0945</div>
+  </div>
+</div>
+
+<!-- Day 5 -->
+<div class="day-card kyoto">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 5 — Saturday, April 25</div>
+      <div class="day-date">Nishiki Market & Hikiniku</div>
+    </div>
+    <span class="location-badge kyoto">Kyoto</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Nishiki Market</div>
+    </li>
+    <li>
+      <span class="time-badge">17:00</span>
+      <div class="activity-text">Hikiniku (to come)</div>
+    </li>
+  </ul>
+  <div class="reservation-box">
+    <div class="res-label">🍽️ Reservation</div>
+    <div class="res-name">Hikiniku — 17:00</div>
+    <div class="res-address">Details TBD</div>
+  </div>
+  <div class="lodging-box kyoto-lodge" style="margin-top: 10px;">
+    <div class="lodge-label">🏠 Night Lodging</div>
+    <div class="lodge-name">Airbnb</div>
+    <div class="lodge-address">588-3 Tatsumichō, Higashiyama Ward, Kyoto, Kyoto 605-0945</div>
+  </div>
+</div>
+
+<!-- Day 6 -->
+<div class="day-card nara">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 6 — Sunday, April 26</div>
+      <div class="day-date">Day Trip to Nara</div>
+    </div>
+    <span class="location-badge nara">Nara</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Breakfast in Kyoto</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">🚃 Train to Nara <span class="note">45 min train, every 30 min</span></div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Explore Nara</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">🚃 Train back to Kyoto</div>
+    </li>
+  </ul>
+  <div class="lodging-box kyoto-lodge">
+    <div class="lodge-label">🏠 Night Lodging</div>
+    <div class="lodge-name">Airbnb</div>
+    <div class="lodge-address">588-3 Tatsumichō, Higashiyama Ward, Kyoto, Kyoto 605-0945</div>
+  </div>
+</div>
+
+<!-- Day 7 -->
+<div class="day-card kyoto">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 7 — Monday, April 27</div>
+      <div class="day-date">Arashiyama</div>
+    </div>
+    <span class="location-badge kyoto">Kyoto</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge">Early AM</span>
+      <div class="activity-text">Arashiyama Bamboo Forest</div>
+    </li>
+    <li>
+      <span class="time-badge">11:30</span>
+      <div class="activity-text">Arashiyama Itsukichaya <span class="note">Japan, 〒616-8383 Kyoto, Ukyo Ward, Saganakanoshimacho, 官有地 10</span></div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Tenzen no Yu Onsen</div>
+    </li>
+  </ul>
+  <div class="reservation-box">
+    <div class="res-label">🍽️ Reservation</div>
+    <div class="res-name">Arashiyama Itsukichaya — 11:30</div>
+    <div class="res-address">〒616-8383 Kyoto, Ukyo Ward, Saganakanoshimacho, 官有地 10</div>
+  </div>
+  <div class="lodging-box kyoto-lodge" style="margin-top: 10px;">
+    <div class="lodge-label">🏠 Night Lodging</div>
+    <div class="lodge-name">Airbnb</div>
+    <div class="lodge-address">588-3 Tatsumichō, Higashiyama Ward, Kyoto, Kyoto 605-0945</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== HAKONE ==================== -->
+<div class="region-label">Hakone</div>
+
+<!-- Day 8 -->
+<div class="day-card hakone">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 8 — Tuesday, April 28</div>
+      <div class="day-date">Travel to Hakone</div>
+    </div>
+    <span class="location-badge hakone">Hakone</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge">10:00</span>
+      <div class="activity-text">Check out of Airbnb</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Depart Kyoto for Hakone</div>
+    </li>
+    <li>
+      <span class="time-badge">15:00</span>
+      <div class="activity-text">Check into Hotel Indigo Hakone</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Hakone Loop <span class="note">Check separate tab for more details</span></div>
+    </li>
+  </ul>
+  <div class="reservation-box">
+    <div class="res-label">📝 Important Note</div>
+    <div class="res-name">Hotel has a shuttle from Odawara Station</div>
+    <div class="res-address">Can leave bags if you get there early</div>
+  </div>
+  <div class="lodging-box hakone-lodge" style="margin-top: 10px;">
+    <div class="lodge-label">🏨 Night Lodging</div>
+    <div class="lodge-name">Hotel Indigo Hakone Gora by IHG</div>
+    <div class="lodge-address">924-1 Kiga, Hakone, Ashigarashimo District, Kanagawa 250-0402, Japan</div>
+  </div>
+</div>
+
+<!-- Day 9 -->
+<div class="day-card hakone">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 9 — Wednesday, April 29</div>
+      <div class="day-date">Hakone → Tokyo</div>
+    </div>
+    <span class="location-badge hakone">Hakone → Tokyo</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge">11:00</span>
+      <div class="activity-text">Check out of Hotel Indigo</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Hakone Open Air Museum</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">🚃 Train from Hakone to Tokyo</div>
+    </li>
+  </ul>
+  <div class="lodging-box tokyo-lodge">
+    <div class="lodge-label">🏨 Night Lodging</div>
+    <div class="lodge-name">Bespoke Hotel Shinjuku</div>
+    <div class="lodge-address">2 Chome-2-17 Kabukicho, Shinjuku City, Tokyo 160-0021, Japan</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================== TOKYO PART 2 ==================== -->
+<div class="region-label">Tokyo — Final Days</div>
+
+<!-- Day 10 -->
+<div class="day-card tokyo">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 10 — Thursday, April 30</div>
+      <div class="day-date">Shinjuku & Shibuya</div>
+    </div>
+    <span class="location-badge tokyo">Tokyo</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Shinjuku Gyoen National Garden</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Shinjuku Shopping</div>
+    </li>
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Harajuku and Shibuya again</div>
+    </li>
+  </ul>
+  <div class="lodging-box tokyo-lodge">
+    <div class="lodge-label">🏨 Night Lodging</div>
+    <div class="lodge-name">Bespoke Hotel Shinjuku</div>
+    <div class="lodge-address">2 Chome-2-17 Kabukicho, Shinjuku City, Tokyo 160-0021, Japan</div>
+  </div>
+</div>
+
+<!-- Day 11 -->
+<div class="day-card tokyo">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 11 — Friday, May 1</div>
+      <div class="day-date">Free Day</div>
+    </div>
+    <span class="location-badge tokyo">Tokyo</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">More Tokyo — open day to explore!</div>
+    </li>
+  </ul>
+  <div class="lodging-box tokyo-lodge">
+    <div class="lodge-label">🏨 Night Lodging</div>
+    <div class="lodge-name">Bespoke Hotel Shinjuku</div>
+    <div class="lodge-address">2 Chome-2-17 Kabukicho, Shinjuku City, Tokyo 160-0021, Japan</div>
+  </div>
+</div>
+
+<!-- Day 12 -->
+<div class="day-card tokyo">
+  <div class="day-header">
+    <div>
+      <div class="day-title">Day 12 — Saturday, May 2</div>
+      <div class="day-date">Departure Day ✈️</div>
+    </div>
+    <span class="location-badge tokyo">Tokyo</span>
+  </div>
+  <ul class="activities">
+    <li>
+      <span class="time-badge"></span>
+      <div class="activity-text">Last morning in Tokyo</div>
+    </li>
+    <li>
+      <span class="time-badge">17:45</span>
+      <div class="activity-text">✈️ Kasey's flight out of Tokyo</div>
+    </li>
+  </ul>
+</div>
+
+<div style="text-align:center; padding: 40px 0 30px; color: #bbb; font-size: 0.85em;">
+  Have an amazing trip! 🌸
+</div>
+
+</body>
+</html>
